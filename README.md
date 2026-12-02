@@ -32,6 +32,7 @@ and open <http://localhost:8000>. Change `theme = paper` to `clean` or `bold` in
 
 1. **Intake** (the day before). Send the list in [INTAKE.md](INTAKE.md). Get the words, the photos, the hours, the domain.
 2. **Fill `site.conf`.** One plain file: `key = value` lines, and a few lists (`[services]`, `[hours]`, `[photos]`, `[links]`, `[about]`). Leave a key out and that part of the page is left out.
+   The build refuses to run while any of the template's sample text (the "Two or three short paragraphs" lines, `hello@example.com`...) is still in the file.
 3. **Build and look.** `./build.sh` makes the site into `dist/<domain>/`. Open it on your phone. Try the three looks.
 4. **Check.** `tools/check.sh` fails if anything leaves the page, if the HTML is invalid, or if Lighthouse drops from 100.
 5. **Deploy.** `./deploy.sh sites/<client>` puts the files on the server and points the domain at them. See "Where it's hosted".

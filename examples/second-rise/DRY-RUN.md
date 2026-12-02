@@ -21,6 +21,7 @@ The five requests are the page and its four pictures (the card is only for link 
 - The template had no explicit `<head>`/`<body>`. Legal HTML, but validators complained: added.
 - A bad `domain` in `site.conf` made `build.sh` create a stray folder before failing: it now checks the domain first.
 - Optional sections left runs of blank lines in the output: squeezed.
+- A fresh `site.conf` with only the name and domain changed built a page full of the template's sample text: the build now refuses until every sample line is replaced.
 - The first Caddy config answered an empty 200 for everything (the site address `127.0.0.1:8088` made Caddy match on that host name, not the visitor's): now `:8088` bound to localhost.
   The 404 page and the picture cache headers were also wrong at first. All of it was found by running Caddy against a temp folder, and is tested in AGENT.md's list.
 - A minimal `site.conf` (name, tagline, description, domain, email) builds a valid page; a broken one fails with a plain message for each problem.

@@ -84,6 +84,12 @@ BEGIN {
     if (V["domain"] == "" || V["domain"] !~ /^[a-z0-9-]+(\.[a-z0-9-]+)+$/) fail("site.conf: domain is required, as in example.com (lowercase, no https://, no www)")
     if (V["phone"] == "" && V["email"] == "") fail("site.conf: give a phone or an email so there is a way to reach the business")
 
+    # the template's own sample text must not reach a client's page
+    ph_n = split("What you do, for who|One or two plain sentences|Two or three short paragraphs|hello@example.com|(865) 555-0100|100 Main St|A service|What it is and who it's for", PH, "|")
+    for (k in V) for (q = 1; q <= ph_n; q++) if (index(V[k], PH[q])) fail("site.conf: " k " still has the template's sample text (\"" PH[q] "\")")
+    for (k in R) for (q = 1; q <= ph_n; q++) if (index(R[k], PH[q])) fail("site.conf: a list still has the template's sample text (\"" PH[q] "\")")
+    for (q = 1; q <= np; q++) for (z = 1; z <= ph_n; z++) if (index(P[q], PH[z])) fail("site.conf: [about] still has the template's sample text (\"" PH[z] "\")")
+
     # defaults
     if (V["lang"] == "") V["lang"] = "en"
     if (V["theme"] == "") V["theme"] = "paper"
