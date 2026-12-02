@@ -44,7 +44,7 @@ Run `tools/check.sh sites/<client>`, or by hand: Chrome DevTools → Lighthouse 
 - [ ] DNS: `dig +short <domain>` and `dig +short www.<domain>` answer with Cloudflare addresses (proxied)
 - [ ] `https://<domain>/` loads with the lock and **no certificate warning**. (Cloudflare issues the certificate itself within minutes of the zone going active)
 - [ ] `https://www.<domain>/` goes to the bare domain; `http://<domain>/` goes to `https://`. (In Cloudflare: SSL/TLS → Edge Certificates → **Always Use HTTPS** on.) Test all three
-- [ ] SSL/TLS mode is **Flexible or Full** to match how the tunnel is set; the tunnel speaks plain http to Caddy on localhost, so there's no origin certificate to check
+- [ ] No redirect loop or "too many redirects". (The SSL/TLS mode doesn't matter to a tunnel, since Caddy answers plain http on localhost; if you ever do see a loop, look at Cloudflare's SSL/TLS settings and any page rules first)
 - [ ] Any email the client already uses on this domain still works: send a test message to it (only matters when the nameservers moved)
 - [ ] Mobile: open the live URL on a real phone **on mobile data, not your Wi-Fi**: it loads, it reads well, the call button dials, the map link opens
 
