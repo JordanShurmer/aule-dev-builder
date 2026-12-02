@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5a40"/><stop offset="1" stop-color="#5b4130"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#g)"/>
+<ellipse cx="600" cy="460" rx="520" ry="260" fill="#cfd3d6"/><ellipse cx="600" cy="450" rx="480" ry="230" fill="#e8ebed"/><g transform="translate(380 400) rotate(-8) scale(1.1)"><ellipse cx="0" cy="62" rx="150" ry="22" fill="#000" opacity=".15"/>
+<path d="M-150 30 Q-120 -70 -40 -70 Q0 -90 40 -70 Q120 -70 150 30 Q100 60 60 40 Q0 70 -60 40 Q-110 60 -150 30Z" fill="#d79a4a"/>
+<path d="M-40 -70 Q-30 0 -60 40 M40 -70 Q30 0 60 40 M0 -80 Q0 0 0 55" stroke="#a96a22" stroke-width="9" fill="none" stroke-linecap="round"/></g><g transform="translate(780 380) rotate(10) scale(1.1)"><ellipse cx="0" cy="62" rx="150" ry="22" fill="#000" opacity=".15"/>
+<path d="M-150 30 Q-120 -70 -40 -70 Q0 -90 40 -70 Q120 -70 150 30 Q100 60 60 40 Q0 70 -60 40 Q-110 60 -150 30Z" fill="#d79a4a"/>
+<path d="M-40 -70 Q-30 0 -60 40 M40 -70 Q30 0 60 40 M0 -80 Q0 0 0 55" stroke="#a96a22" stroke-width="9" fill="none" stroke-linecap="round"/></g><g transform="translate(590 560) rotate(0) scale(1.0)"><ellipse cx="0" cy="62" rx="150" ry="22" fill="#000" opacity=".15"/>
+<path d="M-150 30 Q-120 -70 -40 -70 Q0 -90 40 -70 Q120 -70 150 30 Q100 60 60 40 Q0 70 -60 40 Q-110 60 -150 30Z" fill="#d79a4a"/>
+<path d="M-40 -70 Q-30 0 -60 40 M40 -70 Q30 0 60 40 M0 -80 Q0 0 0 55" stroke="#a96a22" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+</svg>

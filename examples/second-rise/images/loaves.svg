@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe0c4"/><stop offset="1" stop-color="#d9bf91"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#g)"/>
+<rect x="0" y="560" width="1200" height="240" fill="#6b4423"/><g transform="translate(220 420) rotate(-4)"><ellipse cx="0" cy="90.0" rx="156.0" ry="28.000000000000004" fill="#000" opacity=".15"/>
+<ellipse cx="0" cy="0" rx="150.0" ry="100.0" fill="#b9732f"/><ellipse cx="0" cy="-12.0" rx="138.0" ry="84.0" fill="#d28b3c"/>
+<path d="M-75.0 -24.0 q36.0 -40.0 60.0 10.0 M-15.0 -40.0 q36.0 -40.0 60.0 10.0 M36.0 -20.0 q30.0 -32.0 45.0 8.0" stroke="#f1d29a" stroke-width="10.500000000000002" fill="none" stroke-linecap="round"/></g><g transform="translate(520 420) rotate(2)"><ellipse cx="0" cy="90.0" rx="156.0" ry="28.000000000000004" fill="#000" opacity=".15"/>
+<ellipse cx="0" cy="0" rx="150.0" ry="100.0" fill="#b9732f"/><ellipse cx="0" cy="-12.0" rx="138.0" ry="84.0" fill="#d28b3c"/>
+<path d="M-75.0 -24.0 q36.0 -40.0 60.0 10.0 M-15.0 -40.0 q36.0 -40.0 60.0 10.0 M36.0 -20.0 q30.0 -32.0 45.0 8.0" stroke="#f1d29a" stroke-width="10.500000000000002" fill="none" stroke-linecap="round"/></g><g transform="translate(820 420) rotate(-2)"><ellipse cx="0" cy="90.0" rx="156.0" ry="28.000000000000004" fill="#000" opacity=".15"/>
+<ellipse cx="0" cy="0" rx="150.0" ry="100.0" fill="#b9732f"/><ellipse cx="0" cy="-12.0" rx="138.0" ry="84.0" fill="#d28b3c"/>
+<path d="M-75.0 -24.0 q36.0 -40.0 60.0 10.0 M-15.0 -40.0 q36.0 -40.0 60.0 10.0 M36.0 -20.0 q30.0 -32.0 45.0 8.0" stroke="#f1d29a" stroke-width="10.500000000000002" fill="none" stroke-linecap="round"/></g><g transform="translate(1035 420) rotate(5)"><ellipse cx="0" cy="90.0" rx="156.0" ry="28.000000000000004" fill="#000" opacity=".15"/>
+<ellipse cx="0" cy="0" rx="150.0" ry="100.0" fill="#b9732f"/><ellipse cx="0" cy="-12.0" rx="138.0" ry="84.0" fill="#d28b3c"/>
+<path d="M-75.0 -24.0 q36.0 -40.0 60.0 10.0 M-15.0 -40.0 q36.0 -40.0 60.0 10.0 M36.0 -20.0 q30.0 -32.0 45.0 8.0" stroke="#f1d29a" stroke-width="10.500000000000002" fill="none" stroke-linecap="round"/></g><rect x="0" y="540" width="1200" height="30" fill="#8a5a2b"/>
+</svg>
