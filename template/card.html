@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+{{{theme_css}}}
+    :root { --accent: {{accent}}; --on-accent: {{accent_text}}; color-scheme: light; }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: 1200px; height: 630px; }
+    body { background: var(--paper); color: var(--ink); font: 36px/1.3 var(--body); padding: 70px 80px; display: flex; flex-direction: column; justify-content: space-between; border-block-start: 24px solid var(--accent); }
+    .name { font: var(--h-weight) 40px/1.2 var(--head); text-transform: var(--h-case); letter-spacing: var(--track); color: var(--mute); }
+    h1 { font: var(--h-weight) 92px/1.05 var(--head); text-transform: var(--h-case); letter-spacing: var(--track); max-width: 17ch; }
+    .dom { font-size: 36px; color: var(--mute); }
+</style>
+<p class="name">{{name}}</p>
+<h1>{{tagline}}</h1>
+<p class="dom">{{domain}}</p>

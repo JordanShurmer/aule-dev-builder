@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{lang}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Not found · {{name}}</title>
+<link rel="icon" href="{{{favicon}}}">
+<style>
+{{{theme_css}}}
+    :root { --accent: {{accent}}; --on-accent: {{accent_text}}; }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--body); min-height: 100svh; display: grid; place-content: center; gap: 1rem; padding: 1.5rem; }
+    h1 { font-family: var(--head); font-weight: var(--h-weight); text-transform: var(--h-case); font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+</style>
+<main>
+    <h1>That page isn't here.</h1>
+    <p><a href="/">Back to {{name}}</a></p>
+</main>

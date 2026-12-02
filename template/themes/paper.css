@@ -1,0 +1,8 @@
+/* paper: warm cream, a serif, soft corners. Bakeries, cafes, shops, makers, anything handmade. */
+    :root {
+        color-scheme: light dark;
+        --paper: light-dark(#f8f1e5, #1c1713); --card: light-dark(#fffaf0, #272019);
+        --ink: light-dark(#2a2118, #f3e9d8); --mute: light-dark(#645746, #bcad97); --line: light-dark(#d9ccb6, #3c3328);
+        --body: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif; --head: var(--body);
+        --h-weight: 700; --h-case: none; --track: 0; --r: .25rem; --bw: 1px; --shadow: none; --wide: 62rem;
+    }

@@ -1,0 +1,8 @@
+/* bold: heavy type, hard edges, thick borders, a hard shadow. Trades, gyms, bars, shops that want to be seen from across the road. */
+    :root {
+        color-scheme: light dark;
+        --paper: light-dark(#fffdf5, #0b0b0b); --card: light-dark(#ffffff, #161616);
+        --ink: light-dark(#0b0b0b, #fffdf5); --mute: light-dark(#454545, #b8b8b8); --line: var(--ink);
+        --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --head: "Arial Black", "Helvetica Neue", Impact, system-ui, sans-serif;
+        --h-weight: 900; --h-case: uppercase; --track: .02em; --r: 0; --bw: 3px; --shadow: 6px 6px 0 var(--ink); --accent-edge: var(--ink); --wide: 64rem;
+    }

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="{{lang}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<link rel="icon" href="{{{favicon}}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{name}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<!--if og_image-->
+<meta property="og:image" content="{{og_image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{name}}: {{tagline}}">
+<meta name="twitter:card" content="summary_large_image">
+<!--/if-->
+<style>
+{{{theme_css}}}
+    :root { --accent: {{accent}}; --on-accent: {{accent_text}}; }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-block-start: 1rem; }
+    body { background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--body); padding-block-end: 3rem; }
+    main, header, footer { width: min(100% - 2.5rem, var(--wide)); margin-inline: auto; }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 3px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .skip { position: absolute; inset-inline-start: -999px; background: var(--ink); color: var(--paper); padding: .5rem 1rem; z-index: 1; }
+    .skip:focus { inset-inline-start: 0; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.25rem; border-block-end: var(--bw) solid var(--line); }
+    .brand { font: var(--h-weight) 1.25rem/1.2 var(--head); text-transform: var(--h-case); letter-spacing: var(--track); text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .9375rem; }
+    nav a { text-decoration: none; padding-block: .5rem; }
+    nav a:hover { text-decoration: underline; }
+    main { display: grid; gap: 3rem; padding-block-start: 2rem; }
+    main > * { min-width: 0; }
+    h1, h2 { font-family: var(--head); font-weight: var(--h-weight); text-transform: var(--h-case); letter-spacing: var(--track); line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(2.25rem, 9vw, 4rem); }
+    h2 { font-size: clamp(1.5rem, 5vw, 2rem); margin-block-end: 1rem; }
+    h2::after { content: ""; display: block; width: 3rem; margin-block-start: .5rem; border-block-start: 4px solid var(--accent); }
+    .lede { font-size: 1.25rem; color: var(--mute); max-width: 36ch; margin-block-start: 1rem; text-wrap: balance; }
+    .hero { display: grid; gap: 1.5rem; }
+    .hero img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: var(--bw) solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); background: var(--card); }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-block-start: 1.5rem; align-items: center; }
+    .btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; padding: .8rem 1.5rem; min-height: 3rem; border: var(--bw) solid var(--accent-edge, var(--accent)); border-radius: var(--r); box-shadow: var(--shadow); }
+    .btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+    .about p + p { margin-block-start: 1rem; }
+    .about { max-width: 60ch; }
+    .services { list-style: none; padding: 0; display: grid; gap: .75rem; }
+    .services li { background: var(--card); border: var(--bw) solid var(--line); border-radius: var(--r); padding: 1rem 1.25rem; }
+    .services .row { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; }
+    .services .price { white-space: nowrap; }
+    .services p { color: var(--mute); margin-block-start: .25rem; font-size: .9375rem; }
+    .gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+    .gallery img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r); border: var(--bw) solid var(--line); background: var(--card); }
+    .visit { display: grid; gap: 2rem; }
+    .card { background: var(--card); border: var(--bw) solid var(--line); border-radius: var(--r); padding: 1.25rem; box-shadow: var(--shadow); }
+    .card h3 { font: 700 .8125rem/1.2 var(--body); text-transform: uppercase; letter-spacing: .12em; color: var(--mute); margin-block-end: .75rem; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1.5rem; }
+    dt { font-weight: 700; }
+    dd { text-align: end; }
+    address { font-style: normal; display: grid; gap: .5rem; }
+    footer { margin-block-start: 3rem; padding-block-start: 1rem; border-block-start: var(--bw) solid var(--line); color: var(--mute); font-size: .875rem; display: grid; gap: .35rem; }
+    .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-block-start: 1rem; }
+    .note { margin-block-start: .75rem; color: var(--mute); font-size: .9375rem; }
+    @media (min-width: 48rem) {
+        .hero { grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; }
+        .visit { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print { .skip, nav { display: none; } body { background: #fff; color: #000; } }
+</style>
+
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <a class="brand" href="/">{{name}}</a>
+    <nav aria-label="Sections">
+<!--if services-->
+        <a href="#services">{{services_title}}</a>
+<!--/if-->
+<!--if photos-->
+        <a href="#photos">Photos</a>
+<!--/if-->
+<!--if hours-->
+        <a href="#visit">Hours</a>
+<!--/if-->
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="main">
+    <section class="hero">
+        <div>
+            <h1>{{tagline}}</h1>
+<!--if intro-->
+            <p class="lede">{{intro}}</p>
+<!--/if-->
+            <p class="actions">
+                <a class="btn" href="{{cta_href}}">{{cta_text}}</a>
+<!--if map_url-->
+                <a href="{{map_url}}">Find us on the map</a>
+<!--/if-->
+            </p>
+        </div>
+<!--if hero_image-->
+        <img src="{{hero_image}}" alt="{{hero_alt}}" width="1200" height="800" fetchpriority="high">
+<!--/if-->
+    </section>
+
+<!--if about-->
+    <section class="about" id="about">
+        <h2>{{about_title}}</h2>
+{{{about_html}}}
+    </section>
+<!--/if-->
+
+<!--if services-->
+    <section id="services">
+        <h2>{{services_title}}</h2>
+        <ul class="services">
+<!--each services-->
+            <li>
+                <div class="row"><span>{{1}}</span>
+<!--if 2-->
+                <span class="price">{{2}}</span>
+<!--/if-->
+                </div>
+<!--if 3-->
+                <p>{{3}}</p>
+<!--/if-->
+            </li>
+<!--/each-->
+        </ul>
+    </section>
+<!--/if-->
+
+<!--if photos-->
+    <section id="photos">
+        <h2>Photos</h2>
+        <div class="gallery">
+<!--each photos-->
+            <img src="{{1}}" alt="{{2}}" width="1200" height="800" loading="lazy">
+<!--/each-->
+        </div>
+    </section>
+<!--/if-->
+
+    <section class="visit" id="visit">
+<!--if hours-->
+        <div class="card">
+            <h3>Hours</h3>
+            <dl>
+<!--each hours-->
+                <dt>{{1}}</dt><dd>{{2}}</dd>
+<!--/each-->
+            </dl>
+<!--if hours_note-->
+            <p class="note">{{hours_note}}</p>
+<!--/if-->
+        </div>
+<!--/if-->
+        <div class="card" id="contact">
+            <h3>Find us</h3>
+            <address>
+<!--if address-->
+                <span>{{address}}</span>
+<!--/if-->
+<!--if phone-->
+                <span><a href="tel:{{phone_href}}">{{phone}}</a></span>
+<!--/if-->
+<!--if email-->
+                <span><a href="mailto:{{email}}">{{email}}</a></span>
+<!--/if-->
+<!--if map_url-->
+                <span><a href="{{map_url}}">Directions</a></span>
+<!--/if-->
+            </address>
+<!--if links-->
+            <ul class="links">
+<!--each links-->
+                <li><a href="{{2}}" rel="noopener">{{1}}</a></li>
+<!--/each-->
+            </ul>
+<!--/if-->
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© {{year}} {{name}}</p>
+<!--if credit-->
+    <p>Website by <a href="https://aule.dev/website">aule.dev</a></p>
+<!--/if-->
+</footer>
+<script type="application/ld+json">{{{jsonld}}}</script>
