@@ -10,7 +10,9 @@ out_root=${DIST:-$here/dist}
 year=${YEAR:-$(date +%Y)}
 
 domain=$(sed -n 's/^domain[ \t]*=[ \t]*//p' "$src/site.conf" | tr -d '\r' | head -n 1)
-[ -n "$domain" ] || { echo "build: site.conf has no domain" >&2; exit 1; }
+case "$domain" in
+    ""|*[!a-z0-9.-]*|*..*|.*|*.) echo "build: domain in site.conf must look like example.com (lowercase, no https://, no www)" >&2; exit 1;;
+esac
 out="$out_root/$domain"
 rm -rf "$out"; mkdir -p "$out"
 
@@ -19,7 +21,8 @@ if [ -f "$src/card.png" ]; then cp "$src/card.png" "$out/card.png"; card=1
 elif sh "$here/tools/card.sh" "$src" "$out/card.png" 2>/dev/null; then card=1; fi
 
 render() { awk -f "$here/tools/render.awk" -v conf="$src/site.conf" -v tpl="$1" -v themes="$here/template/themes" -v year="$year" ${card:+-v card=1}; }
-render "$here/template/index.html" > "$out/index.html" || { rm -rf "$out"; exit 1; }
+render "$here/template/index.html" > "$out/index.tmp" || { rm -rf "$out"; exit 1; }
+cat -s "$out/index.tmp" > "$out/index.html"; rm "$out/index.tmp"
 render "$here/template/404.html" > "$out/404.html"
 [ -d "$src/images" ] && cp -R "$src/images" "$out/images"
 

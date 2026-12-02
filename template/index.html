@@ -1,5 +1,6 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="{{lang}}">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -74,7 +75,8 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media print { .skip, nav { display: none; } body { background: #fff; color: #000; } }
 </style>
-
+</head>
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
     <a class="brand" href="/">{{name}}</a>
@@ -197,3 +199,5 @@
 <!--/if-->
 </footer>
 <script type="application/ld+json">{{{jsonld}}}</script>
+</body>
+</html>
