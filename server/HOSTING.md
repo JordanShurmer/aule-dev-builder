@@ -67,7 +67,7 @@ tunnel has one catch-all rule, so a client's domain only needs a DNS record poin
 4. Caddy answers `www.` with a redirect to the bare domain, and an unknown host with a 404.
 
 The domain itself: **register it in your Cloudflare account** (dashboard → Domain Registration → Register Domains; sold at cost,
-it comes already in a zone, so `domain.sh` has only the records to add). If the client already owns one, they change its
+it comes already in a zone, so `domain.sh` has only the records to add). Who is listed as the owner of that registration is a decision for Jordan to make once (README, "Choices to make"); the registration lives in your Cloudflare account either way, and a transfer out to the client's own account is always possible. If the client already owns one, they change its
 nameservers to the two Cloudflare gives (`domain.sh` prints them), or you add the two records at their registrar by hand
 (`@` and `www` CNAME to the tunnel hostname; only works at a registrar that allows an apex CNAME / ALIAS).
 
