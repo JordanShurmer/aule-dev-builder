@@ -1,0 +1,7 @@
+# The client sites' tunnel: every hostname that points at this tunnel goes to Caddy, which picks the site by Host.
+# It is a second tunnel next to aule.dev's own, so aule.dev's ingress rules are never edited to add a client.
+# Replace <TUNNEL-ID> (from `cloudflared tunnel create sites`) and put this at /etc/cloudflared/sites.yml.
+tunnel: <TUNNEL-ID>
+credentials-file: /etc/cloudflared/<TUNNEL-ID>.json
+ingress:
+  - service: http://127.0.0.1:8088

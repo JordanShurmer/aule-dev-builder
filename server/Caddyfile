@@ -1,0 +1,51 @@
+# Serves every client site from /srv/sites/<domain>/, picked by the Host header.
+# It listens on localhost only. A Cloudflare Tunnel brings the traffic in and Cloudflare does the HTTPS,
+# so Caddy makes no certificates and opens nothing to the internet. (Same shape as aule.dev itself.)
+#
+# A new client needs no change here: deploy.sh puts the files in /srv/sites/<domain>/ and that is all.
+{
+	admin localhost:2019
+	auto_https off
+}
+
+:8088 {
+	bind 127.0.0.1
+
+	# example.com and www.example.com. Only plain hostnames get in, so a Host header can never reach outside /srv/sites.
+	@site header_regexp site Host ^(www\.)?([a-z0-9-]+(\.[a-z0-9-]+)+)(:[0-9]+)?$
+
+	handle @site {
+		@www header_regexp www Host ^www\.
+		redir @www https://{re.site.2}{uri} 301
+
+		root * /srv/sites/{re.site.2}
+		encode zstd gzip
+		file_server
+
+		header {
+			Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+			X-Content-Type-Options nosniff
+			Referrer-Policy strict-origin-when-cross-origin
+			Permissions-Policy "geolocation=(), camera=(), microphone=()"
+			Strict-Transport-Security "max-age=31536000"
+		}
+		# The page is one file and Cloudflare sits in front: a short cache for pages, a long one for pictures.
+		@pictures path /images/* /card.png
+		header @pictures Cache-Control "public, max-age=86400"
+		header ?Cache-Control "public, max-age=600"
+	}
+
+	handle {
+		respond "Not found" 404
+	}
+
+	# A missing page gets the site's own 404.html (with the 404 status).
+	handle_errors {
+		@oops header_regexp oops Host ^(www\.)?([a-z0-9-]+(\.[a-z0-9-]+)+)(:[0-9]+)?$
+		handle @oops {
+			rewrite * /404.html
+			root * /srv/sites/{re.oops.2}
+			file_server
+		}
+	}
+}
