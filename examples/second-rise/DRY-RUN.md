@@ -16,6 +16,10 @@ reserved for examples and the pictures are drawn in SVG.
 The same content in `clean` and `bold` also scored 100 / 100 / 100 / 100. The HTML validates (html-validate). The page is 12 KB. It makes no outside request.
 The five requests are the page and its four pictures (the card is only for link previews).
 
+**Later, in `gilded`** (the example now uses it, with pictures redrawn to match): the same four 100s on mobile and desktop (LCP 1.0 s and 0.2 s, CLS 0), accessibility 100 in dark too, 44 KB
+for the page and its four pictures, no outside request. The page is bigger than `paper`'s 12 KB because the theme carries its own layout and two drawn ferns (as SVG masks in the CSS).
+The example has no street address and no social links, on purpose: the street it first had was a real one.
+
 **What the dry run found, and was fixed:**
 
 - The template had no explicit `<head>`/`<body>`. Legal HTML, but validators complained: added.
