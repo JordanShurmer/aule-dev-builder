@@ -29,7 +29,7 @@ quote (see BUILD-DAY.md, "Out of scope"). Say so now, kindly, so it's no surpris
   (Only photos they took or have paid for. No pictures pulled from Google.)
 - [ ] **A short description for each photo**, for people who can't see it. `[alt text]`
 - [ ] **Brand colour**, one: a hex code (`#9a3412`), or "the red on our sign" and you pick. `[accent]`
-- [ ] **A look**: show them the three (`paper` warm and old-fashioned, `clean` white and calm, `bold` loud and square) from `template/themes/` or `examples/`. `[theme]`
+- [ ] **A look**: show them the four (`paper` warm and old-fashioned, `clean` white and calm, `bold` loud and square, `gilded` green, ivory and brass) from `template/themes/` or `examples/`. `[theme]`
 - [ ] **A site they like**, one or two, and what they like about it. (A feel to aim at. We build the same one-page site either way.)
 - [ ] **Social links** they want in the footer: Instagram, Facebook, etc. `[links]`
 - [ ] **A map link**: a Google Maps or OpenStreetMap link to the address. You make it. `[map_url]`

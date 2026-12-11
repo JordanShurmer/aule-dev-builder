@@ -18,10 +18,10 @@ The kit exists so build day goes to the client's content and feedback and not to
 - **No script on the pages**, except the JSON-LD block (data, not code). A link first. If something seems to need JS, it is probably out of scope.
 - **No request leaves the page.** Fonts are the system's (the theme's stack), not files; no analytics, widgets, CDNs, embeds or maps. A map is a link.
   `tools/check.sh` enforces this and fails the run.
-- **Lighthouse 100, all four, mobile and desktop,** for the example in all three themes. A change that drops one is not finished.
+- **Lighthouse 100, all four, mobile and desktop,** for the example in all four themes. A change that drops one is not finished.
 - The HTML validates (`.htmlvalidate.json`). Accessible: real landmarks, a skip link, visible focus, text that passes contrast in light and dark, every image with alt text.
 - Mobile first: the narrow layout is the default, the wide one is a `min-width` addition.
-- New colours aren't invented per client: a client gets `accent` and one of the three themes. A new look is a new file in `template/themes/`, not a one-off.
+- New colours aren't invented per client: a client gets `accent` and one of the four themes. A new look is a new file in `template/themes/`, not a one-off.
 - The template stays readable by someone who knows HTML and no awk. Markers are `{{key}}`, `<!--if key-->`, `<!--each list-->`, each alone on a line.
 
 **Client data stays out of this repo.** It's public. `sites/` and `dist/` are ignored; don't force-add them. `examples/` holds invented businesses only (invented
@@ -32,8 +32,9 @@ specific client's launch. Rehearse with `DRY_RUN=1`. `server/setup.sh` is run on
 
 ## Changing things
 
-- **The page:** edit `template/index.html` (and `404.html`), then build the example in all three themes and run `tools/check.sh examples/second-rise`. Look at it on a phone-sized
+- **The page:** edit `template/index.html` (and `404.html`), then build the example in all four themes and run `tools/check.sh examples/second-rise`. Look at it on a phone-sized
   window and a desktop one, light and dark.
+- **A theme:** one file in `template/themes/`. The part before a `/*--page--*/` line is variables (colours, type, edges; the link-preview card uses them too, and `--hero-bg`, `--hero-ink`, `--hero-mute` if the theme sets them); the part after it, if there is one, goes after the page's own CSS and is for themes that change the layout (`gilded`). No outside files: pictures in a theme are SVG inside the CSS, used as masks. Build the example in the theme, check it light and dark and on a phone, and run `tools/check.sh`.
 - **A new field in `site.conf`:** add it to `template/site.conf` with a comment (that file is the reference), use it in the template, and, if it's derived, compute it at the
   top of `BEGIN` in `tools/render.awk`. A missing key must leave its section out, never print an empty box. Keep the minimal config from `README.md` building.
 - **The hosting:** `server/Caddyfile` is validated with `caddy validate --adapter caddyfile --config server/Caddyfile`, and it was tested live against a temp folder (unknown host 404,

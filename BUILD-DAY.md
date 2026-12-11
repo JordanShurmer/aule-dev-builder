@@ -13,7 +13,7 @@ a real site on screen early, the client looking at it by midday, and the domain 
 | 8:30 | **Read the intake once, whole.** Make a list of what's missing and ask for it now by text or email. | You know every gap. |
 | 9:00 | **Fill `site.conf`.** Copy the words in as the client gave them, tidy for typos, shorten the tagline to one breath. | `./build.sh sites/<client>` runs with no errors. |
 | 9:30 | **Pictures.** Resize (below), name them plainly (`shop-front.webp`), write the alt text, set `hero_image` and `[photos]`. | The pictures are in `images/`, each under 200 KB. |
-| 10:00 | **Pick the look.** Set `theme` and `accent`; look at it on your phone (`python3 -m http.server -d dist/<domain> 8000`). Try the other two themes; pick the best, not the first. | You'd be happy to show it to a stranger. |
+| 10:00 | **Pick the look.** Set `theme` and `accent`; look at it on your phone (`python3 -m http.server -d dist/<domain> 8000`). Try the other themes; pick the best, not the first. | You'd be happy to show it to a stranger. |
 | 10:30 | **Start the domain.** Register it (or have the client change their nameservers), then `./domain.sh <domain>`. DNS can take from minutes to hours: start it now so it's ready at the end. | Cloudflare shows the zone; nameservers set. |
 | 11:00 | **Check it:** `tools/check.sh sites/<client>`. Fix what it says. Read the page aloud once, looking for the typo you'll miss otherwise. | All checks pass, Lighthouse is 100s. |
 | 11:30 | **Deploy to the real address** (`./deploy.sh sites/<client>`) so the first version the client sees is the real URL, not a screenshot. Until DNS is live, send them a screenshot of phone and desktop instead. | The page loads at the domain, or you have the screenshots. |
@@ -41,7 +41,7 @@ magick input.jpg -auto-orient -resize 1200x800^ -gravity center -extent 1200x800
 ## Feedback: what is "refinement" and what is a new job
 
 The promise is that the site is built around what they want and refined with their feedback until it's right. That covers
-**anything about this one page**: the words, the order of things, the photos, the colour, the look (any of the three), the
+**anything about this one page**: the words, the order of things, the photos, the colour, the look (any of the four), the
 details (hours, prices, links, spelling). Do it gladly and as many times as it takes within the build day, plus small tweaks
 for a week after launch.
 
