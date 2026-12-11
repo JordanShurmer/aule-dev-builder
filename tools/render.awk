@@ -108,9 +108,18 @@ BEGIN {
     if (card != "") V["og_image"] = V["url"] "card.png"
 
     # the theme, inlined
+    # A theme file is variables; a theme that needs more than variables puts a line holding just /*--page--*/ in it, and what follows
+    # that line goes after the page's own rules (the link-preview card only gets the part before it).
     tf = themes "/" V["theme"] ".css"
     if ((getline t < tf) < 0) fail("site.conf: there is no theme called " V["theme"] " (see template/themes/)")
-    else { V["theme_css"] = t; while ((getline t < tf) > 0) V["theme_css"] = V["theme_css"] "\n" t; close(tf) }
+    else {
+        into = "theme_css"
+        do {
+            if (t ~ /^\/\*--page--\*\/[ \t]*$/) { into = "theme_page_css"; continue }
+            V[into] = (V[into] == "" ? "" : V[into] "\n") t
+        } while ((getline t < tf) > 0)
+        close(tf)
+    }
 
     # the text on the accent colour: whichever of white and black reads better
     if (V["accent"] ~ /^#/ && !bad) {
